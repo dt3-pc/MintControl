@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk+" version="3.20"/>
+  <object class="GtkAdjustment" id="brightness_adjustment">
+    <property name="lower">0</property><property name="upper">100</property><property name="value">70</property>
+    <property name="step-increment">1</property><property name="page-increment">10</property>
+  </object>
+  <object class="GtkAdjustment" id="volume_adjustment">
+    <property name="lower">0</property><property name="upper">100</property><property name="value">45</property>
+    <property name="step-increment">1</property><property name="page-increment">10</property>
+  </object>
+  <object class="GtkWindow" id="control_center_window">
+    <property name="can-focus">False</property><property name="title">MintControl</property>
+    <property name="default-width">820</property><property name="default-height">650</property>
+    <property name="window-position">center</property>
+    <child><object class="GtkScrolledWindow" id="main_scroller">
+      <property name="visible">True</property><property name="hscrollbar-policy">never</property>
+      <child><object class="GtkViewport" id="main_viewport">
+        <property name="visible">True</property><property name="shadow-type">none</property>
+        <child><object class="GtkBox" id="control_center">
+          <property name="visible">True</property><property name="orientation">vertical</property>
+          <property name="spacing">18</property><property name="margin">26</property>
+          <child><object class="GtkBox" id="header">
+            <property name="visible">True</property><property name="orientation">vertical</property><property name="spacing">3</property>
+            <child><object class="GtkLabel" id="title_label">
+              <property name="visible">True</property><property name="label">Control Center</property><property name="xalign">0</property>
+              <attributes><attribute name="weight" value="bold"/><attribute name="scale" value="1.65"/></attributes>
+            </object></child>
+            <child><object class="GtkLabel" id="subtitle_label">
+              <property name="visible">True</property><property name="label">Quick access to your desktop controls</property><property name="xalign">0</property>
+            </object></child>
+          </object></child>
+          <child><object class="GtkLabel" id="quick_heading">
+            <property name="visible">True</property><property name="label">QUICK SETTINGS</property><property name="xalign">0</property>
+          </object></child>
+          <child><object class="GtkGrid" id="quick_settings_grid">
+            <property name="visible">True</property><property name="row-spacing">10</property><property name="column-spacing">10</property>
+            <property name="column-homogeneous">True</property><property name="row-homogeneous">True</property>
+            <child><object class="GtkToggleButton" id="wifi_toggle"><property name="label">◉   Wi-Fi</property><property name="visible">True</property><property name="height-request">68</property></object><packing><property name="left-attach">0</property><property name="top-attach">0</property></packing></child>
+            <child><object class="GtkToggleButton" id="bluetooth_toggle"><property name="label">ᛒ   Bluetooth</property><property name="visible">True</property><property name="height-request">68</property></object><packing><property name="left-attach">1</property><property name="top-attach">0</property></packing></child>
+            <child><object class="GtkToggleButton" id="airplane_toggle"><property name="label">✈   Airplane Mode</property><property name="visible">True</property><property name="height-request">68</property></object><packing><property name="left-attach">2</property><property name="top-attach">0</property></packing></child>
+            <child><object class="GtkToggleButton" id="dnd_toggle"><property name="label">◐   Do Not Disturb</property><property name="visible">True</property><property name="height-request">68</property></object><packing><property name="left-attach">0</property><property name="top-attach">1</property></packing></child>
+            <child><object class="GtkToggleButton" id="night_light_toggle"><property name="label">☼   Night Light</property><property name="visible">True</property><property name="height-request">68</property></object><packing><property name="left-attach">1</property><property name="top-attach">1</property></packing></child>
+            <child><object class="GtkToggleButton" id="notifications_toggle"><property name="label">♧   Notifications</property><property name="visible">True</property><property name="height-request">68</property></object><packing><property name="left-attach">2</property><property name="top-attach">1</property></packing></child>
+          </object></child>
+          <child><object class="GtkGrid" id="levels_grid">
+            <property name="visible">True</property><property name="column-spacing">12</property><property name="column-homogeneous">True</property>
+            <child><object class="GtkFrame" id="brightness_frame"><property name="visible">True</property><property name="label">Display brightness</property>
+              <child><object class="GtkBox" id="brightness_box"><property name="visible">True</property><property name="orientation">vertical</property><property name="spacing">8</property><property name="margin">16</property>
+                <child><object class="GtkScale" id="brightness_scale"><property name="visible">True</property><property name="orientation">horizontal</property><property name="adjustment">brightness_adjustment</property><property name="draw-value">True</property><property name="digits">0</property></object></child>
+              </object></child></object><packing><property name="left-attach">0</property><property name="top-attach">0</property></packing></child>
+            <child><object class="GtkFrame" id="volume_frame"><property name="visible">True</property><property name="label">Sound volume</property>
+              <child><object class="GtkBox" id="volume_box"><property name="visible">True</property><property name="orientation">vertical</property><property name="spacing">8</property><property name="margin">16</property>
+                <child><object class="GtkScale" id="volume_scale"><property name="visible">True</property><property name="orientation">horizontal</property><property name="adjustment">volume_adjustment</property><property name="draw-value">True</property><property name="digits">0</property></object></child>
+              </object></child></object><packing><property name="left-attach">1</property><property name="top-attach">0</property></packing></child>
+          </object></child>
+          <child><object class="GtkFrame" id="media_frame"><property name="visible">True</property><property name="label">Now playing</property>
+            <child><object class="GtkBox" id="media_box"><property name="visible">True</property><property name="orientation">horizontal</property><property name="spacing">14</property><property name="margin">14</property>
+              <child><object class="GtkImage" id="media_icon"><property name="visible">True</property><property name="icon-name">audio-x-generic-symbolic</property><property name="icon-size">6</property></object></child>
+              <child><object class="GtkBox" id="media_info"><property name="visible">True</property><property name="orientation">vertical</property><property name="hexpand">True</property><property name="valign">center</property>
+                <child><object class="GtkLabel" id="media_title"><property name="visible">True</property><property name="label">Nothing playing</property><property name="xalign">0</property></object></child>
+                <child><object class="GtkLabel" id="media_artist"><property name="visible">True</property><property name="label">Your media player will appear here</property><property name="xalign">0</property></object></child>
+              </object></child>
+              <child><object class="GtkButton" id="media_previous"><property name="visible">True</property><property name="label">⏮</property></object></child>
+              <child><object class="GtkButton" id="media_play_pause"><property name="visible">True</property><property name="label">▶</property></object></child>
+              <child><object class="GtkButton" id="media_next"><property name="visible">True</property><property name="label">⏭</property></object></child>
+            </object></child></object></child>
+          <child><object class="GtkGrid" id="status_grid">
+            <property name="visible">True</property><property name="column-spacing">12</property><property name="column-homogeneous">True</property>
+            <child><object class="GtkFrame" id="network_frame"><property name="visible">True</property><property name="label">Network</property>
+              <child><object class="GtkBox" id="network_box"><property name="visible">True</property><property name="orientation">horizontal</property><property name="spacing">10</property><property name="margin">14</property>
+                <child><object class="GtkImage" id="network_icon"><property name="visible">True</property><property name="icon-name">network-wireless-symbolic</property><property name="icon-size">2</property></object></child>
+                <child><object class="GtkLabel" id="network_status"><property name="visible">True</property><property name="label">Checking connection…</property><property name="xalign">0</property><property name="hexpand">True</property></object></child>
+              </object></child></object><packing><property name="left-attach">0</property><property name="top-attach">0</property></packing></child>
+            <child><object class="GtkFrame" id="power_frame"><property name="visible">True</property><property name="label">Power</property>
+              <child><object class="GtkBox" id="power_box"><property name="visible">True</property><property name="orientation">horizontal</property><property name="spacing">10</property><property name="margin">14</property>
+                <child><object class="GtkImage" id="power_icon"><property name="visible">True</property><property name="icon-name">battery-good-symbolic</property><property name="icon-size">2</property></object></child>
+                <child><object class="GtkLabel" id="power_status"><property name="visible">True</property><property name="label">Power status unavailable</property><property name="xalign">0</property><property name="hexpand">True</property></object></child>
+              </object></child></object><packing><property name="left-attach">1</property><property name="top-attach">0</property></packing></child>
+          </object></child>
+          <child><object class="GtkButton" id="more_settings_button"><property name="label">Open System Settings  →</property><property name="visible">True</property><property name="halign">end</property></object></child>
+        </object></child>
+      </object></child>
+    </object></child>
+  </object>
+</interface>

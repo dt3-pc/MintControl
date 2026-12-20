@@ -1,0 +1,87 @@
+/* MintControl dark-only palette */
+* {
+  font-family: Cantarell, "Noto Sans", sans-serif;
+  color: #f2edf0;
+}
+window, window.background, .background, viewport, scrolledwindow,
+#main_scroller, #main_viewport, #control_center {
+  background-color: #171719;
+  color: #f2edf0;
+}
+#control_center { padding: 2px; }
+#title_label { color: #fff8fa; }
+#subtitle_label { color: #aaa0a5; font-size: 10.5pt; }
+#quick_heading {
+  color: #b9aeb3; font-size: 8pt; font-weight: bold;
+  letter-spacing: 1.3px;
+}
+frame {
+  background-color: #222124; color: #eee7ea;
+  border: 1px solid #393238; border-radius: 12px; padding: 3px;
+}
+frame > label {
+  color: #d7cbd0; background-color: #222124;
+  padding: 0 7px; font-size: 9pt; font-weight: bold;
+}
+button, button:backdrop {
+  background-image: none; background-color: #302b2f; color: #f4edf0;
+  border: 1px solid #4a3b43; border-radius: 9px;
+  padding: 8px 12px; box-shadow: none;
+}
+button:hover { background-color: #41343b; }
+#quick_settings_grid togglebutton {
+  background-image: none; background-color: #292629; color: #eee8eb;
+  border: 1px solid #3d353a; border-radius: 11px;
+  min-height: 58px; padding: 8px 12px;
+  font-size: 10.5pt; font-weight: 600; box-shadow: none;
+}
+#quick_settings_grid togglebutton:hover {
+  background-color: #393037; border-color: #674052;
+}
+#quick_settings_grid button:checked,
+#quick_settings_grid button.toggle:checked {
+  background-image: none;
+  background-color: #713047;
+  border: 1px solid #d45b80;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #a64a69;
+}
+scale trough {
+  background-color: #403b40; border: 0; border-radius: 6px; min-height: 7px;
+}
+scale trough highlight {
+  background-color: #bd5273; border-radius: 6px; min-height: 7px;
+}
+scale slider {
+  background-image: none; background-color: #fff5f8;
+  border: 2px solid #bd5273; border-radius: 99px;
+  min-width: 15px; min-height: 15px;
+}
+scale value { color: #d9cbd1; font-size: 9pt; }
+#media_title { color: #f7f1f3; font-weight: bold; }
+#media_artist { color: #a99fa4; font-size: 9pt; }
+#network_status, #power_status { color: #e8e0e3; }
+#more_settings_button {
+  background-image: none; background-color: #762f49; color: #fff7fa;
+  border: 1px solid #a64a69; padding: 9px 15px; font-weight: bold;
+}
+#more_settings_button:hover { background-color: #91405d; }
+
+
+/* MintControl quick toggle states */
+button.quick-toggle {
+  background-image: none;
+  background-color: #292629;
+  color: #eee8eb;
+  border: 1px solid #3d353a;
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+button.quick-toggle:checked {
+  background-image: none;
+  background-color: #713047;
+  color: #ffffff;
+  border: 1px solid #d45b80;
+  box-shadow: inset 0 0 0 1px #a64a69;
+}
