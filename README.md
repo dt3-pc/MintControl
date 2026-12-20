@@ -73,9 +73,7 @@ MintControl/
 - Work well with Linux Mint Cinnamon.
 
 ## License
-
-License information will be added before the first public release.
-
+GNU General Public License v3.0
 ## Disclaimer
 
 MintControl is an independent community project. It is not an official Linux Mint application and is not affiliated with or endorsed by the Linux Mint team.
